@@ -1,0 +1,12 @@
+[build]
+  publish   = "public"              # โฟลเดอร์ที่เป็นหน้าเว็บ
+  functions = "netlify/functions"   # โฟลเดอร์ backend
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    # หน้าเว็บคุยได้เฉพาะกับ /api ของตัวเอง (connect-src 'self')
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
